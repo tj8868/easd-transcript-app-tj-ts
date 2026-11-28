@@ -11,14 +11,14 @@ ENV/
 
 # Node / Frontend
 frontend/node_modules/
-frontend/dist/
-dist/
+/dist/
 build/
 *.egg-info/
 
 # Temporary files & Local outputs
 temp_outputs/
 test_output.docx
+raw_transcript.txt
 *.log
 Test Input .txt
 
@@ -36,8 +36,38 @@ Test Input .txt
 .env
 .env.local
 GroqAPI.txt
+GeminiAPI.txt
+HuggingFaceAPI.txt
+HF_TOKEN.txt
+hf_token.txt
+api_settings.json
 
 # OS Generated
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Local Model Weights (CTranslate2 Whisper models >100MB)
+models/
+*.bin
+
+
+# v8.3 runtime artefacts
+app_service.log
+diag_run_*.log
+raw_transcript.txt
+models/
+
+# llama-server built by scripts/build_llama_server.* (platform-specific)
+bin/
+llama_server.log
+
+# v8.9 runtime / local-only files
+.llama_server.pid
+Transcription Module/custom_api_config.json
+Transcription Module/temp_uploads/
+models/.ov_cache/
+
+# docker/llama/build.sh source snapshot (deleted after each build)
+docker/llama/llama-src.tar.gz
+docker/llama/BUILD_COMMIT
